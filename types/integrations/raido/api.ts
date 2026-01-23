@@ -24,7 +24,17 @@ export type Crew = {
     "ModifiedAt": "2024-07-19T00:23:04Z",
     "DateOfEmployment": "2021-09-06T00:00:00Z",
     "DateOfBirth": "1966-03-25T00:00:00Z",
+    "SpecialRoles"?: CrewSpecialRole[],
 };
+
+export type CrewSpecialRole = {
+    "Timestamp": IsoDateTime,
+    "ModifiedByUniqueId": HumanResourceUniqueId,
+    "Code": string,
+    "Active": boolean,
+    "ValidFrom": IsoDateTime,
+    "ValidTo": IsoDateTime,
+}
 
 type FlightNumber = "SV4461" | "SV5501" | "SV5461" | "SV4418" | `${string}${number}`;
 type GroundActivityCode = "FLT" | "GT" | "HSV" | "SBN" | "SBA" | "OFF" | "ILL" | "CFD" | "SBD" | "EML" | "8h" | "VAU" | "AV7" | "AV4" | "SCO" | "GTD" | "HTN" | "HTM" | "R14" | "DUT" | "CBO" | "HTL" | "S74" | "12h" | "APP" | "VAC" | "POT" | "DLRP" | "ULV" | "RLO" | "LMD" | "LEE" | "COU" | "NTS" | "PXP" | "CRM" | "DGR" | "AID" | "R12" | "ET4" | "ROF" | "WBB" | "OFN" | "SW" | "EA4" | "S77" | string;
