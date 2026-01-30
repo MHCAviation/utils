@@ -13,12 +13,12 @@
         "test": "npx tsc && npx eslint --quiet \"**/*.{ts,tsx}\""
     },
     "devDependencies": {
-        "@types/react": "^18.3.3",
-        "@typescript-eslint/eslint-plugin": "^6.7.4",
-        "@typescript-eslint/parser": "^6.7.4",
-        "eslint": "8.22.0",
-        "eslint-plugin-import": "^2.27.5",
-        "eslint-plugin-unused-imports": "^3.0.0",
-        "typescript": "^5.8.3"
+        "@types/react": "^19.2.10",
+        "@typescript-eslint/eslint-plugin": "^8.54.0",
+        "@typescript-eslint/parser": "^8.54.0",
+        "eslint": "9.39.2",
+        "eslint-plugin-import": "^2.32.0",
+        "eslint-plugin-unused-imports": "^4.3.0",
+        "typescript": "^5.9.3"
     }
 }
