@@ -12,7 +12,34 @@ export type Key<T> = {
 export type Entries<T> = NonNullable<Entry<T>>[];
 export type Keys<T> = NonNullable<Key<T>>[];
 
-/** @see https://stackoverflow.com/a/49260286/2750743 */
+/**
+ * @see https://stackoverflow.com/a/49260286/2750743
+ * Branded types allow to differentiate between different logical kinds of string/numeric literals.
+ * For example, there is a currency ISO code standard: 'USD', 'GBP', 'EUR', etc...
+ * And there is a standard for ISO country code: 'US', 'ES', 'LV', etc...
+ * Without branded types, for both values you would use a plain `string` type making it possible
+ * to accidentally pass country code in a function that expects currency code or vice-versa.
+ * With branded types you can define separate types for separate kinds of strings:
+ * ```ts
+ * declare const CurrencyCode: unique symbol;
+ * type CurrencyCode = Brand<string, typeof CurrencyCode>;
+ * declare const CountryCode: unique symbol;
+ * type CountryCode = Brand<string, typeof CountryCode>;
+ * ```
+ * And now you can cast your string value to corresponding type once and then use its branded version everywhere,
+ * and you will have a pretty good guarantee that if your function expects a currency code, that the value passed
+ * to it will be exactly the currency code, and not just any string
+ * ```ts
+ * function belongsToCountry(currency: CurrencyCode, country: CountryCode): boolean {
+ *   ...
+ * }
+ * const someCurrency = brand<CurrencyCode>('USD');
+ * const someCountry = brand<CountryCode>('US');
+ * // will yield type error since we passed arguments in wrong order
+ * // TS2345: Argument of type CountryCode is not assignable to parameter of type CurrencyCode
+ * belongsToCountry(someCountry, someCurrency);
+ * ```
+ */
 export type Brand<TBase, Tag extends symbol> = TBase & { __tag: Tag };
 export type Unbrand<TBranded extends { __tag: symbol }> = Omit<TBranded, "__tag">;
 
